@@ -323,13 +323,13 @@
    "test": "plxnative_modules::app::bridge::home_retention_tests::home_worker_results_cross_the_addressed_dispatcher_ingest_once"
   }
  ],
- "generated": "2026-12-26T18:35:55Z",
+ "generated": "2026-12-26T18:38:48Z",
  "metrics": [
   {
-   "change30_pct": 18.2,
+   "change30_pct": 18.0,
    "change7_pct": 4.4,
-   "d30": 418,
-   "delta30": 76,
+   "d30": 418.5,
+   "delta30": 75.5,
    "delta7": 21,
    "group": "ci",
    "id": "pr_wait",
