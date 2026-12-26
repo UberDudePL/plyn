@@ -1094,6 +1094,14 @@ impl Caps {
         self.supports_channels(codec, channels, false)
     }
 
+    /// Whether the set's own player MAY carry a Profile 7 MKV to the picture as Dolby Vision. LG's Matroska
+    /// demuxer shows one as HDR10; `dts_restore_plus`, which adds the `TRUEHD` row, replaces it with one that
+    /// can, but the viewer can switch that part off and its marker is outside the app's jail. So this is only
+    /// a reason to try: the URI engine holds the play to what the service then reports.
+    pub fn player_may_carry_dv_p7(&self) -> bool {
+        self.dv_matroska && self.audio_channels.contains_key("truehd")
+    }
+
     /// The set's OWN player decodes this TrueHD track from a file it reads whole (the URI backend's
     /// original): the table has a `TRUEHD` row, which LG's tables lack and `dts_restore_plus` adds with
     /// the decoder (see [`Caps::dts_restored`]), and the row holds the track's width. TrueHD stays out of

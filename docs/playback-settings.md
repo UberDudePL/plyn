@@ -114,8 +114,8 @@ stay in Standard, where the server converts what the TV cannot show or play. The
 such a file with wrong colours or no sound and report no failure, so the handoff to Standard would never
 fire. Those are Standard's verdicts and no more: the server's own decision is not one of them, because the
 URI offer is made before the server is asked, so a file that clears these checks but that the server would
-still convert can go to the TV's pipeline. A video your Plex server converts (remux, transcode or HLS), any **selected** subtitle
-(embedded, external client-drawn, or burned; files with embedded subtitle streams still qualify when
+still convert can go to the TV's pipeline. A video your Plex server converts (remux, transcode or HLS), any **selected** embedded or
+burned subtitle, or an external picture one (Plyn draws an external text subtitle itself; files with embedded subtitle streams still qualify when
 Subtitles are **Off**), a trailer preview, a non-1x speed, audio enhancements, a relay link and Auto
 quality away from the LAN also still play in Standard. Multi-audio originals are qualified on both
 webOS 4 and webOS 5+ and verified against the TV service's `sourceInfo` (language, codec, channels),

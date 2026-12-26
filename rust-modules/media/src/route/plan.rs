@@ -2379,7 +2379,10 @@ pub(super) fn build_stream(off: &plx_base::task::OffFrame, rk: &str, part: &str,
                     dolby_vision_mode: env.dolby_vision_mode,
                     dolby_vision_base_layer_only: dv_decision.presentation.declared().is_some()
                         && !super::uri_preflight::pipeline_carries_dolby_vision(dovi,
-                            part_file_name(part).ends_with(".mkv"), env.caps.dv_matroska),
+                            part_file_name(part).ends_with(".mkv"), env.caps.dv_matroska,
+                            env.caps.player_may_carry_dv_p7()),
+                    dolby_vision_expected: dv_decision.presentation.declared().is_some()
+                        && dovi.converts_to_p81(),
                     pipeline_drops_dts: super::uri_preflight::pipeline_drops_dts(
                         &audio_codec,
                         env.edid_dts,

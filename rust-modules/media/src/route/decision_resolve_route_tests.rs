@@ -4329,6 +4329,31 @@ fn experimental_leaves_a_profile_7_feed_converts_on_standard() {
     assert_eq!(plan.uri_decline, Some(crate::route::uri_preflight::UriDecline::DolbyVisionBaseLayer));
 }
 
+/// On a set with a `TRUEHD` row its Matroska demuxer may be the patched one that carries Profile 7, so the
+/// file is offered, but only as Dolby Vision: the driver holds the play to what the service reports. A
+/// Profile 8 needs no such condition.
+#[test]
+#[cfg(feature = "devtriggers")]
+fn experimental_offers_a_profile_7_mkv_as_dolby_vision_only_where_the_demuxer_may_be_patched() {
+    use plx_plex::plex::session::UriEngine;
+    let p7 = plx_data::metadata::Dovi { present: true, profile: 7, bl_compat: 6, el_present: true,
+        ..plx_data::metadata::Dovi::NONE };
+    let resolve = |tag, dovi| uri_engine_resolve(tag, UriEngine::On, 1, MDE_DIRECTPLAY,
+        vec![cold_track(1, "truehd", "eng", true, "")], "truehd", |env, item| {
+            env.dv_capability = plx_os::devcaps::dv::DvCapability::Supported;
+            env.dolby_vision_mode = plx_plex::plex::session::DolbyVisionMode::Auto;
+            let caps = std::sync::Arc::make_mut(&mut env.caps);
+            caps.dv_matroska = true;
+            caps.audio_channels.insert("truehd".into(), 8);
+            item.dovi = dovi;
+        }).0;
+    let seven = resolve("uri-optin-p7-patched", p7);
+    assert_eq!(seven.uri_decline, None);
+    assert!(seven.uri_original.as_ref().expect("offered").source.dolby_vision_expected());
+    let eight = resolve("uri-optin-p8-truehd", p8());
+    assert!(!eight.uri_original.as_ref().expect("offered").source.dolby_vision_expected());
+}
+
 /// An audio codec Standard does not direct-play (DTS on a table with no DTS row): the server converts
 /// the track, and a URI pipeline with no decoder for it would play the picture in silence.
 #[test]
