@@ -323,21 +323,21 @@
    "test": "plxnative_modules::app::bridge::home_retention_tests::home_worker_results_cross_the_addressed_dispatcher_ingest_once"
   }
  ],
- "generated": "2026-12-26T18:13:40Z",
+ "generated": "2026-12-26T18:26:27Z",
  "metrics": [
   {
    "change30_pct": 18.2,
    "change7_pct": 4.4,
    "d30": 418.0,
    "delta30": 76.0,
-   "delta7": 21,
+   "delta7": 21.0,
    "group": "ci",
    "id": "pr_wait",
    "kind": "wait",
    "label": "PR CI wait",
-   "n_now": 149,
-   "n_prev": 69,
-   "now": 494,
+   "n_now": 148,
+   "n_prev": 71,
+   "now": 494.0,
    "prev7": 473,
    "shown": true,
    "state": "flat",
@@ -347,10 +347,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 18.0,
+   "change30_pct": 17.7,
    "change7_pct": 7.4,
-   "d30": 416,
-   "delta30": 75,
+   "d30": 417.0,
+   "delta30": 74.0,
    "delta7": 34,
    "group": "ci",
    "id": "push_wait",
@@ -454,8 +454,8 @@
   {
    "change30_pct": 8.8,
    "change7_pct": 3.3,
-   "d30": 2681.0,
-   "delta30": 237.0,
+   "d30": 2682,
+   "delta30": 236,
    "delta7": 92,
    "group": "ci",
    "id": "minutes",
@@ -494,10 +494,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 27.9,
+   "change30_pct": 27.3,
    "change7_pct": 4.9,
-   "d30": 353.5,
-   "delta30": 98.5,
+   "d30": 355,
+   "delta30": 97,
    "delta7": 21.0,
    "group": "ci",
    "id": "sim|Linux simulator build + launch",
@@ -515,10 +515,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 9.4,
+   "change30_pct": 9.1,
    "change7_pct": 3.7,
-   "d30": 383.0,
-   "delta30": 36.0,
+   "d30": 384,
+   "delta30": 35,
    "delta7": 15,
    "group": "ci",
    "id": "ci|host unit tests (default features)",
@@ -536,10 +536,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 2.8,
+   "change30_pct": 2.7,
    "change7_pct": 1.5,
-   "d30": 404.5,
-   "delta30": 11.5,
+   "d30": 405,
+   "delta30": 11,
    "delta7": 6,
    "group": "ci",
    "id": "ci|armv7 cross-build and artifact assertions",
@@ -578,10 +578,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 15.7,
+   "change30_pct": 15.4,
    "change7_pct": -0.3,
-   "d30": 271.5,
-   "delta30": 42.5,
+   "d30": 272,
+   "delta30": 42,
    "delta7": -1,
    "group": "ci",
    "id": "ci|host python/shell/C gates",
@@ -599,10 +599,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 10.0,
+   "change30_pct": 10.6,
    "change7_pct": 4.1,
-   "d30": 255.5,
-   "delta30": 25.5,
+   "d30": 254,
+   "delta30": 27,
    "delta7": 11,
    "group": "ci",
    "id": "ci|host unit tests (hostsim)",
@@ -620,10 +620,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 3.8,
+   "change30_pct": 3.6,
    "change7_pct": 4.8,
-   "d30": 251.5,
-   "delta30": 9.5,
+   "d30": 252,
+   "delta30": 9,
    "delta7": 12,
    "group": "ci",
    "id": "ci|host lint + type-checks",
@@ -641,10 +641,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 1.8,
+   "change30_pct": 2.4,
    "change7_pct": 3.2,
-   "d30": 255.5,
-   "delta30": 4.5,
+   "d30": 254,
+   "delta30": 6,
    "delta7": 8,
    "group": "ci",
    "id": "ci|host harness tests",
@@ -662,10 +662,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 12.2,
+   "change30_pct": 12.7,
    "change7_pct": 13.2,
-   "d30": 230.0,
-   "delta30": 28.0,
+   "d30": 229,
+   "delta30": 29,
    "delta7": 30,
    "group": "ci",
    "id": "sim|macOS tests against bundled FFmpeg and ASS",
@@ -683,10 +683,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": -11.8,
+   "change30_pct": -12.6,
    "change7_pct": -12.1,
-   "d30": 275.5,
-   "delta30": -32.5,
+   "d30": 278,
+   "delta30": -35,
    "delta7": -33.5,
    "group": "ci",
    "id": "sim|macOS simulator build + launch",
@@ -767,10 +767,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 12.8,
+   "change30_pct": 10.0,
    "change7_pct": 4.8,
-   "d30": 19.5,
-   "delta30": 2.5,
+   "d30": 20,
+   "delta30": 2,
    "delta7": 1.0,
    "group": "ci",
    "id": "sim|Windows launcher syntax",
@@ -790,8 +790,8 @@
   {
    "change30_pct": 0.0,
    "change7_pct": 0.0,
-   "d30": 5.0,
-   "delta30": 0.0,
+   "d30": 5,
+   "delta30": 0,
    "delta7": 0,
    "group": "ci",
    "id": "ci|which gates apply",
@@ -832,8 +832,8 @@
   {
    "change30_pct": 0.0,
    "change7_pct": 0.0,
-   "d30": 3.0,
-   "delta30": 0.0,
+   "d30": 3,
+   "delta30": 0,
    "delta7": 0,
    "group": "ci",
    "id": "ci|cross-build (armv7) + artifact assertions",
@@ -853,8 +853,8 @@
   {
    "change30_pct": 0.0,
    "change7_pct": 0.0,
-   "d30": 3.0,
-   "delta30": 0.0,
+   "d30": 3,
+   "delta30": 0,
    "delta7": 0,
    "group": "ci",
    "id": "ci|host checks (NOT a device gate)",
