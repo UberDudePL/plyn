@@ -4382,13 +4382,16 @@ pub(super) fn audio_natively_plays_with(
 /// set's decoder alone (the app's lossy decode is Standard's), and the stream WHOLE. Nothing strips a
 /// DTS-HD extension on that path, so Auto bounds a DTS track by its own layout
 /// ([`plx_os::devcaps::Caps::audio_layout_supports`]), not by the core the app's demuxer feeds
-/// (#1537); Force Direct Play applies no table ceiling on either path.
+/// (#1537); Force Direct Play applies no table ceiling on either path. TrueHD plays only here, on a set
+/// whose own player was given a decoder ([`plx_os::devcaps::Caps::player_decodes_truehd`]): the app
+/// cannot feed it.
 pub(super) fn uri_original_audio_plays(
     caps: &plx_os::devcaps::Caps, mode: DirectPlayMode, codec: &str, channels: i64,
     sample_rate: i64,
 ) -> bool {
-    audio_natively_plays_with(caps, mode, codec, channels, sample_rate)
-        && (mode == DirectPlayMode::Forced || caps.audio_layout_supports(codec, channels))
+    (audio_natively_plays_with(caps, mode, codec, channels, sample_rate)
+        && (mode == DirectPlayMode::Forced || caps.audio_layout_supports(codec, channels)))
+        || caps.player_decodes_truehd(codec, channels)
 }
 
 #[cfg(test)]

@@ -1094,6 +1094,15 @@ impl Caps {
         self.supports_channels(codec, channels, false)
     }
 
+    /// The set's OWN player decodes this TrueHD track from a file it reads whole (the URI backend's
+    /// original): the table has a `TRUEHD` row, which LG's tables lack and `dts_restore_plus` adds with
+    /// the decoder (see [`Caps::dts_restored`]), and the row holds the track's width. TrueHD stays out of
+    /// [`Caps::audio`] on every set, because the app's own feed has no such path (#1832).
+    pub fn player_decodes_truehd(&self, codec: &str, channels: i64) -> bool {
+        audio_codec_id(codec) == "truehd"
+            && self.audio_channels.get("truehd").is_some_and(|&limit| channels <= i64::from(limit))
+    }
+
     fn supports_channels(&self, codec: &str, channels: i64, dts_fed_as_core: bool) -> bool {
         let id = audio_codec_id(codec);
         if !self.audio_has(&id) {
@@ -3565,7 +3574,13 @@ mod tests {
       "name" : "TRUEHD",
       "channels" : 8"#,
         );
-        assert!(parse(&truehd_table).unwrap().dts_restored);
+        let truehd = parse(&truehd_table).unwrap();
+        assert!(truehd.dts_restored);
+        // The row speaks for the set's own player only: the app's feed list does not gain the codec.
+        assert!(truehd.player_decodes_truehd("TrueHD", 8) && !truehd.audio_has("truehd"));
+        assert!(!truehd.player_decodes_truehd("truehd", 10), "wider than the row");
+        assert!(!truehd.player_decodes_truehd("eac3", 6), "another codec");
+        assert!(!parse(REAL).unwrap().player_decodes_truehd("truehd", 8), "a stock table has no row");
 
         let files = Files {
             read: |path| match path {
