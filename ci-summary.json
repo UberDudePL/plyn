@@ -81,7 +81,7 @@
    },
    "last_seen": "2026-11-26T07:25:52Z",
    "new": false,
-   "status": "Active",
+   "status": "Fixed",
    "test": "plx_media::player::pump::flight_tests::a_failed_original_trial_frame_makes_no_pms_call_and_the_worker_lands_the_rollback_later"
   },
   {
@@ -323,13 +323,13 @@
    "test": "plxnative_modules::app::bridge::home_retention_tests::home_worker_results_cross_the_addressed_dispatcher_ingest_once"
   }
  ],
- "generated": "2026-12-26T03:12:21Z",
+ "generated": "2026-12-26T11:31:26Z",
  "metrics": [
   {
-   "change30_pct": 20.7,
+   "change30_pct": 20.4,
    "change7_pct": 7.2,
-   "d30": 415,
-   "delta30": 86,
+   "d30": 416.0,
+   "delta30": 85.0,
    "delta7": 33.5,
    "group": "ci",
    "id": "pr_wait",
@@ -378,8 +378,8 @@
    "kind": "local",
    "label": "Rebuild after editing the app crate",
    "n_now": 3,
-   "n_prev": 1,
-   "now": 47.4,
+   "n_prev": 2,
+   "now": 46.8,
    "prev7": null,
    "shown": true,
    "state": "new",
@@ -399,8 +399,8 @@
    "kind": "local",
    "label": "Rebuild after editing plx_screens",
    "n_now": 3,
-   "n_prev": 1,
-   "now": 90.8,
+   "n_prev": 2,
+   "now": 90.3,
    "prev7": null,
    "shown": true,
    "state": "new",
@@ -420,8 +420,8 @@
    "kind": "local",
    "label": "Rebuild after editing plx_ui",
    "n_now": 3,
-   "n_prev": 1,
-   "now": 97.3,
+   "n_prev": 2,
+   "now": 100.0,
    "prev7": null,
    "shown": true,
    "state": "new",
@@ -441,8 +441,8 @@
    "kind": "local",
    "label": "Rebuild after editing plx_base",
    "n_now": 3,
-   "n_prev": 1,
-   "now": 205.6,
+   "n_prev": 2,
+   "now": 244.6,
    "prev7": null,
    "shown": true,
    "state": "new",
@@ -452,10 +452,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 8.1,
+   "change30_pct": 7.6,
    "change7_pct": 2.3,
-   "d30": 2682,
-   "delta30": 217.5,
+   "d30": 2694,
+   "delta30": 205.5,
    "delta7": 66.5,
    "group": "ci",
    "id": "minutes",
@@ -515,10 +515,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 3.2,
+   "change30_pct": 2.7,
    "change7_pct": 1.0,
-   "d30": 402,
-   "delta30": 13,
+   "d30": 404,
+   "delta30": 11,
    "delta7": 4,
    "group": "ci",
    "id": "ci|armv7 cross-build and artifact assertions",
@@ -536,10 +536,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 9.9,
+   "change30_pct": 7.6,
    "change7_pct": 1.7,
-   "d30": 374,
-   "delta30": 37,
+   "d30": 382,
+   "delta30": 29,
    "delta7": 7,
    "group": "ci",
    "id": "ci|host unit tests (default features)",
@@ -599,10 +599,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 9.5,
+   "change30_pct": 9.1,
    "change7_pct": 0.4,
-   "d30": 253,
-   "delta30": 24,
+   "d30": 254,
+   "delta30": 23,
    "delta7": 1,
    "group": "ci",
    "id": "ci|host unit tests (hostsim)",
@@ -683,10 +683,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": -13.9,
+   "change30_pct": -15.7,
    "change7_pct": -18.4,
-   "d30": 281.0,
-   "delta30": -39.0,
+   "d30": 287.0,
+   "delta30": -45.0,
    "delta7": -54.5,
    "group": "ci",
    "id": "sim|macOS simulator build + launch",
@@ -882,8 +882,8 @@
    "kind": "local",
    "label": "No-op build",
    "n_now": 3,
-   "n_prev": 1,
-   "now": 0.6,
+   "n_prev": 2,
+   "now": 0.7,
    "prev7": null,
    "shown": false,
    "state": "new",
@@ -932,25 +932,25 @@
    "group": "local",
    "id": "bench.leaf",
    "label": "Rebuild after editing plx_base",
-   "now": 205.6
+   "now": 244.6
   },
   {
    "group": "local",
    "id": "bench.ui",
    "label": "Rebuild after editing plx_ui",
-   "now": 97.3
+   "now": 100.0
   },
   {
    "group": "local",
    "id": "bench.screens",
    "label": "Rebuild after editing plx_screens",
-   "now": 90.8
+   "now": 90.3
   },
   {
    "group": "local",
    "id": "bench.app",
    "label": "Rebuild after editing the app crate",
-   "now": 47.4
+   "now": 46.8
   }
  ],
  "thresholds": {
