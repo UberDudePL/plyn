@@ -60,6 +60,7 @@ struct lgao_event {
     struct { const struct lgao_value *prev, *next; } values; /* 0x14, a circular list */
 };
 
+#ifdef __arm__ /* ci/lgao-feed-test.c builds this file for the host, whose pointers are wider */
 _Static_assert(sizeof(void *) == 4, "the lgaudiosink ABI is 32-bit ARM");
 _Static_assert(offsetof(struct lgao_data, type) == 0x10, "aud_data.type");
 _Static_assert(offsetof(struct lgao_data, ts_lo) == 0x20, "aud_data timestamp");
@@ -70,6 +71,7 @@ _Static_assert(offsetof(struct lgao_value, v) == 0x10, "aud_event value");
 _Static_assert(offsetof(struct lgao_value, memory_size) == 0x1c, "aud_event value size");
 _Static_assert(offsetof(struct lgao_event, type) == 0x0c, "aud_event.type");
 _Static_assert(offsetof(struct lgao_event, values) == 0x14, "aud_event.values");
+#endif
 
 /* The first 40 bytes of src/kadp_feed.c's renderer write, which the carrier queue takes. */
 struct plx_lx_aud_render_feed {

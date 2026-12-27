@@ -136,7 +136,7 @@
     "sound_out": [
       {
         "heading": "Bitstreams to AVR",
-        "body": "Optical or legacy ARC: DTS 5.1 core bitstream. Rooted webOS 6 eARC: lossless TrueHD Atmos and DTS-HD MA / DTS:X. Rooted webOS 26 eARC: lossless TrueHD Atmos."
+        "body": "webOS 5 and 6, optical or legacy ARC: DTS 5.1 core bitstream. Rooted webOS 6 eARC: lossless TrueHD Atmos and DTS-HD MA / DTS:X. Rooted webOS 26 eARC: lossless TrueHD Atmos."
       }
     ],
     "rows": [
@@ -395,7 +395,7 @@
         {
           "leaf": {
             "cls": "pt",
-            "strong": "Active output is optical (or non-HBR ARC)",
+            "strong": "Active output is optical (or non-HBR ARC), webOS 6",
             "text": "steps down to DTS 5.1 core for 48 kHz DTS tracks."
           }
         },

@@ -120,7 +120,7 @@ Turn on **Settings → Video & playback → Receiver audio passthrough** only if
 | **TrueHD, DTS-HD MA** (Atmos / DTS:X, webOS 6 eARC) | Root + `earc_route` | `High-bitrate eARC` | Sends as is | Sends lossless bitstream (leases `/dev/earc_route`, 8 ch 192 kHz) | Lossless HBR stream (8 ch, 192 kHz) | `earc_route` to eARC (bypasses LG mixer) |
 | **TrueHD** (Atmos, webOS 26 eARC) | Root + `earc_route` | `High-bitrate eARC` | Sends as is | Sends lossless bitstream (leases `/dev/earc_route`, 8 ch 192 kHz) | Lossless HBR stream (8 ch, 192 kHz) | `earc_route` to eARC (bypasses LG mixer) |
 
-- **AV Receiver:** Optical or legacy ARC receives a DTS 5.1 core bitstream. Rooted webOS 6 over eARC receives lossless TrueHD Atmos and DTS-HD MA / DTS:X; rooted webOS 26 receives lossless TrueHD Atmos.
+- **AV Receiver:** On webOS 5 and 6, optical or legacy ARC receives a DTS 5.1 core bitstream. Rooted webOS 6 over eARC receives lossless TrueHD Atmos and DTS-HD MA / DTS:X; rooted webOS 26 receives lossless TrueHD Atmos.
 <!-- pipeline:audio_passthrough:end -->
 
 ### DTS 5.1 core (optical / legacy ARC, no root)
@@ -200,7 +200,7 @@ When the television rejects an audio track or a passthrough requirement changes 
     - *Stereo DTS:* Płyń decodes locally to 2 ch PCM (48 kHz).
     - *Anything else (5.1+ DTS / TrueHD):* refused; the codec is named and Auto is offered.
 - **`High-bitrate eARC` unavailable or TV sound output changes** (missing `/dev/earc_route` in Płyń's jail, wrong module params, or TV leaves eARC):
-  - *Active output is optical (or non-HBR ARC):* steps down to DTS 5.1 core for 48 kHz DTS tracks.
+  - *Active output is optical (or non-HBR ARC), webOS 6:* steps down to DTS 5.1 core for 48 kHz DTS tracks.
   - *TV speakers, Bluetooth, or simultaneous output:* stops and reopens on the standard audio path so raw bitstream bursts never reach TV speakers.
   - *Note on plain DTS 5.1 over eARC:* stays on the standard path while High-bitrate eARC is active (see [DTS 5.1 core](#dts-51-core-optical--legacy-arc-no-root) above).
 <!-- pipeline:audio_fallbacks:end -->

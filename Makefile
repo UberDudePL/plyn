@@ -2205,6 +2205,9 @@ check-python-harness:
 #    fail. The probe paths are the driver's and so fixed: the test takes a flock on /tmp so that two
 #    runs at once (ci/test_check_collisions.py makes some on purpose) take turns instead of deleting
 #    each other's probe files.
+# 6. The `lgaudiosink` hooks (src/lgao_feed.c), LINUX ONLY: ci/lgao-feed-test.c includes the source with
+#    libaabase faked and checks what is forwarded, replaced and released. `-no-pie`, because the
+#    carrier names buffers by 32-bit address.
 .PHONY: check-c-unit
 check-c-unit:
 	@set -e; d=$$(mktemp -d "$${TMPDIR:-/tmp}/plx-c-unit.XXXXXX"); trap 'rm -rf "'"$$d"'"' EXIT; \
@@ -2222,8 +2225,9 @@ check-c-unit:
 	  "$$d/access-interposed" "$$d/libaccesscaller.so" interposed; \
 	  cc -O1 -Wall -Wextra -Werror -o "$$d/access-control" ci/access-interpose-test.c -ldl; \
 	  "$$d/access-control" "$$d/libaccesscaller.so" control; \
+	  cc -O1 -Wall -Wextra -Werror -Isrc -no-pie -o "$$d/lgao-feed" ci/lgao-feed-test.c -lpthread && "$$d/lgao-feed"; \
 	else \
-	  echo "check-c-unit: exit-interpose and access-interpose tests skipped on $$(uname -s): only Linux binds a shared object's exit() and access() to the executable's (CI runs them)"; \
+	  echo "check-c-unit: exit-interpose, access-interpose and lgao-feed tests skipped on $$(uname -s): only Linux binds a shared object's exit() and access() to the executable's, and lgao-feed needs a fixed-address link (CI runs them)"; \
 	fi
 
 check-python-rest:
