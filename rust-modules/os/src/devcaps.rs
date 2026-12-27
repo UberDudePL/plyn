@@ -1099,7 +1099,7 @@ impl Caps {
     /// can, but the viewer can switch that part off and its marker is outside the app's jail. So this is only
     /// a reason to try: the URI engine holds the play to what the service then reports.
     pub fn player_may_carry_dv_p7(&self) -> bool {
-        self.dv_matroska && self.audio_channels.contains_key("truehd")
+        self.dv_matroska && self.table_truehd_channels().is_some()
     }
 
     /// The set's OWN player decodes this TrueHD track from a file it reads whole (the URI backend's
@@ -1108,7 +1108,13 @@ impl Caps {
     /// [`Caps::audio`] on every set, because the app's own feed has no such path (#1832).
     pub fn player_decodes_truehd(&self, codec: &str, channels: i64) -> bool {
         audio_codec_id(codec) == "truehd"
-            && self.audio_channels.get("truehd").is_some_and(|&limit| channels <= i64::from(limit))
+            && self.table_truehd_channels().is_some_and(|limit| channels <= i64::from(limit))
+    }
+
+    /// The width of the device table's own `TRUEHD` row. [`Caps::with_app_lossy_for`] writes a `truehd`
+    /// width for the app's decoder, which says nothing about the set's.
+    fn table_truehd_channels(&self) -> Option<u32> {
+        self.audio_channels.get("truehd").copied().filter(|_| !self.app_lossy_in_force.contains("truehd"))
     }
 
     fn supports_channels(&self, codec: &str, channels: i64, dts_fed_as_core: bool) -> bool {
@@ -3589,6 +3595,10 @@ mod tests {
         assert!(!truehd.player_decodes_truehd("truehd", 10), "wider than the row");
         assert!(!truehd.player_decodes_truehd("eac3", 6), "another codec");
         assert!(!parse(REAL).unwrap().player_decodes_truehd("truehd", 8), "a stock table has no row");
+        // `appdecodelossy` writes its own `truehd` width: that is the app's decoder, not the set's.
+        let in_app = parse(REAL).unwrap().with_app_lossy();
+        assert!(in_app.audio_channels.contains_key("truehd") && !in_app.player_decodes_truehd("truehd", 8));
+        assert!(!Caps { dv_matroska: true, ..in_app }.player_may_carry_dv_p7());
 
         let files = Files {
             read: |path| match path {
