@@ -86,7 +86,8 @@ is off by default, per profile. It applies to original files with Direct Play **
   are not sent in this mode. Over eARC, webOS 6 flags PCM output as linear PCM, so eARC receivers
   or extractors may treat it as 2-channel PCM rather than DTS bitstream.
 - **High-bitrate eARC** sends DTS-HD MA / DTS:X and TrueHD / Atmos over eARC on rooted webOS 6
-  `liblxa` sets. While HBR is active over eARC, plain DTS 5.1 stays on the regular audio path
+  `liblxa` sets, and TrueHD / Atmos alone on rooted webOS 26 sets
+  ([setup](docs/formats-and-audio.md#high-bitrate-earc-on-webos-26-rooted-truehd-only)). While HBR is active over eARC, plain DTS 5.1 stays on the regular audio path
   (native TV decode where restored, or server conversion on stock codecs) instead of PCM-wrapped
   DTS 5.1 core; optical output and ARC without `earc_route` still use DTS 5.1 core. Set the TV to
   eARC with digital sound output set to Pass Through and install
