@@ -53,6 +53,7 @@ pub struct TizenQualifier;
 /// draws it as plain text, without the file's styling or positions.
 pub const MEASURED_TEXT_CODECS: [&str; 3] = ["srt", "subrip", "ass"];
 
+#[cfg(test)]
 pub use plx_media::route::uri_preflight::SIDECAR_TEXT_CODECS;
 
 /// The Part's embedded subtitle streams mapped to their native TEXT indices, each with its identity check, on `source`
